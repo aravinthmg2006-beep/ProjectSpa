@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Serenova Spa Admin Dashboard — View and manage all spa bookings in real-time.">
+  <title>Serenova Spa — Admin Dashboard</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+</head>
+<body class="bg-gradient">
+
+  <!-- ── Navigation ─────────────────────── -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-brand">
+      <span class="logo-icon">🧖</span>
+      <div>
+        <h1>Serenova</h1>
+        <span>Admin Dashboard</span>
+      </div>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">← Booking Page</a></li>
+      <li><a href="#bookings-table" class="active">Bookings</a></li>
+      <li>
+        <div class="connection-status" id="connectionStatus">
+          <span class="connection-dot" id="connectionDot"></span>
+          <span>Connecting…</span>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ── Admin Header ───────────────────── -->
+  <section class="admin-header">
+    <h1>📊 Dashboard Overview</h1>
+    <p>Monitor bookings, track revenue, and manage appointments in real-time</p>
+  </section>
+
+  <!-- ── Statistics Cards ───────────────── -->
+  <div class="stats-grid" id="statsGrid">
+    <div class="stat-card">
+      <div class="stat-icon">📋</div>
+      <div class="stat-value" id="statTotalBookings">—</div>
+      <div class="stat-label">Total Bookings</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📅</div>
+      <div class="stat-value" id="statTodayBookings">—</div>
+      <div class="stat-label">Today's Sessions</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">💰</div>
+      <div class="stat-value" id="statRevenue">—</div>
+      <div class="stat-label">Total Revenue</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⭐</div>
+      <div class="stat-value" id="statPopularService">—</div>
+      <div class="stat-label">Most Popular</div>
+    </div>
+  </div>
+
+  <!-- ── Toolbar ────────────────────────── -->
+  <div class="admin-toolbar" id="adminToolbar">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search by name, email, or service…">
+    </div>
+
+    <div class="filter-group" id="filterGroup">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="confirmed">Confirmed</button>
+      <button class="filter-btn" data-filter="cancelled">Cancelled</button>
+      <button class="filter-btn" data-filter="today">Today</button>
+    </div>
+  </div>
+
+  <!-- ── Bookings Table ─────────────────── -->
+  <div class="table-container" id="bookings-table">
+    <table class="bookings-table" id="bookingsTable">
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Service</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Price</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="bookingsTableBody">
+        <tr>
+          <td colspan="7">
+            <div class="spinner"></div>
+            <p class="loading-text">Loading bookings…</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── Confirm Cancel Dialog ──────────── -->
+  <div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-dialog">
+      <h3>Cancel Booking?</h3>
+      <p id="confirmMessage">Are you sure you want to cancel this booking? This action cannot be undone.</p>
+      <div class="confirm-actions">
+        <button class="btn btn-secondary" id="confirmNo">Keep Booking</button>
+        <button class="btn btn-danger" id="confirmYes">Cancel It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Toast Container ────────────────── -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ── Footer ─────────────────────────── -->
+  <footer class="footer">
+    <p>🔧 Serenova Admin Dashboard · Real-time Management</p>
+    <p style="margin-top: 4px;">
+      <a href="/">← Back to Booking Page</a>
+    </p>
+  </footer>
+
+  <!-- ── Scripts ────────────────────────── -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/socket-client.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book luxurious spa treatments online. Swedish massage, hot stone therapy, aromatherapy facials, and more. Real-time booking with instant confirmation.">
+  <title>Serenova Spa — Book Your Escape</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧖</text></svg>">
+</head>
+<body class="bg-gradient">
+
+  <!-- ── Navigation ─────────────────────── -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-brand">
+      <span class="logo-icon">🧖</span>
+      <div>
+        <h1>Serenova</h1>
+        <span>Luxury Spa & Wellness</span>
+      </div>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services" class="active">Services</a></li>
+      <li><a href="/admin.html">Admin Panel</a></li>
+      <li>
+        <div class="connection-status" id="connectionStatus">
+          <span class="connection-dot" id="connectionDot"></span>
+          <span>Connecting…</span>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ── Hero Section ───────────────────── -->
+  <section class="hero">
+    <h1>Your Journey to <span class="accent">Serenity</span> Begins Here</h1>
+    <p>Discover our curated selection of premium spa treatments designed to restore balance, rejuvenate your body, and calm your mind.</p>
+    <div class="hero-badges">
+      <span class="hero-badge">✨ Premium Treatments</span>
+      <span class="hero-badge">🕐 Instant Booking</span>
+      <span class="hero-badge">📡 Real-time Updates</span>
+    </div>
+  </section>
+
+  <!-- ── Services Section ───────────────── -->
+  <section class="section" id="services">
+    <div class="section-title">
+      <h2>Our Signature Treatments</h2>
+      <p>Each experience is crafted to nurture your well-being</p>
+    </div>
+
+    <div class="services-grid" id="servicesGrid">
+      <!-- Service cards rendered by app.js -->
+      <div class="spinner"></div>
+      <p class="loading-text">Loading treatments…</p>
+    </div>
+  </section>
+
+  <!-- ── Booking Modal ──────────────────── -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal">
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle">Book Your Session</h2>
+          <p id="modalSubtitle">Select your preferred date and time</p>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      </div>
+
+      <!-- Progress Steps -->
+      <div class="booking-progress" id="bookingProgress">
+        <div class="progress-step active" data-step="1">
+          <span class="step-number">1</span>
+          <span class="step-label">Date & Time</span>
+        </div>
+        <div class="progress-line"></div>
+        <div class="progress-step" data-step="2">
+          <span class="step-number">2</span>
+          <span class="step-label">Your Details</span>
+        </div>
+        <div class="progress-line"></div>
+        <div class="progress-step" data-step="3">
+          <span class="step-number">3</span>
+          <span class="step-label">Confirm</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Date & Time Selection -->
+      <div class="modal-body">
+        <div class="booking-step active" id="step1">
+          <div class="form-group">
+            <label for="bookingDate">Select Date <span class="required">*</span></label>
+            <input type="date" class="form-input" id="bookingDate" required>
+            <div class="form-error" id="dateError"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Select Time <span class="required">*</span></label>
+            <div class="time-slots-grid" id="timeSlotsGrid">
+              <p class="loading-text" style="grid-column: 1/-1; text-align: center; color: var(--color-text-on-dark-muted); font-size: 0.85rem;">
+                Please select a date first
+              </p>
+            </div>
+            <div class="form-error" id="timeError"></div>
+          </div>
+        </div>
+
+        <!-- Step 2: Customer Details -->
+        <div class="booking-step" id="step2">
+          <div class="form-group">
+            <label for="customerName">Full Name <span class="required">*</span></label>
+            <input type="text" class="form-input" id="customerName" placeholder="e.g. Jane Doe" required>
+            <div class="form-error" id="nameError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="customerEmail">Email Address <span class="required">*</span></label>
+            <input type="email" class="form-input" id="customerEmail" placeholder="e.g. jane@example.com" required>
+            <div class="form-error" id="emailError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="customerPhone">Phone Number <span class="required">*</span></label>
+            <input type="tel" class="form-input" id="customerPhone" placeholder="e.g. +1 555-0123" required>
+            <div class="form-error" id="phoneError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="customerNotes">Special Requests <small>(optional)</small></label>
+            <textarea class="form-input" id="customerNotes" placeholder="Any allergies, preferences, or special requests…"></textarea>
+          </div>
+        </div>
+
+        <!-- Step 3: Summary & Confirm -->
+        <div class="booking-step" id="step3">
+          <div class="booking-summary" id="bookingSummary">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Step 4: Success -->
+        <div class="booking-step" id="step4">
+          <div class="success-animation">
+            <div class="success-checkmark">✓</div>
+            <h3>Booking Confirmed!</h3>
+            <p>Your spa session has been successfully booked. A confirmation will be sent to your email.</p>
+            <div class="booking-id" id="confirmationId"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer" id="modalFooter">
+        <button class="btn btn-secondary" id="btnBack" style="display: none;">← Back</button>
+        <button class="btn btn-primary" id="btnNext">Continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Toast Container ────────────────── -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ── Footer ─────────────────────────── -->
+  <footer class="footer">
+    <p>🧖 Serenova Spa & Wellness · Real-time Booking System</p>
+    <p style="margin-top: 4px;">
+      Built with <a href="/admin.html">Admin Dashboard</a> · Powered by Socket.IO
+    </p>
+  </footer>
+
+  <!-- ── Scripts ────────────────────────── -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/socket-client.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
